@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Swarm AI Agent</string>
+    <string name="subtitle">ایجنت خودمختار پروژه‌محور • نسخه ۳.۶.۱ (ضمیمه فایل/دوربین + صوت ارتقایافته)</string>
+    <string name="welcome_support_notice">برای دریافت کلید خصوصی و فعال‌سازی ایجنت، از طریق دکمه تماس با پشتیبانی (+989125123036) اقدام کنید.</string>
+    <string name="notif_channel_service">سرویس دائمی ایجنت</string>
+    <string name="notif_channel_alerts">اعلان‌های ایجنت هوشمند</string>
+    <string name="accessibility_service_label">کنترل صفحه و اتوماسیون Swarm Agent</string>
+    <string name="accessibility_service_desc">به ایجنت اجازه می‌دهد متن‌های صفحه نمایش را بخواند، لمس/سوایپ/تایپ انجام دهد و در برنامه‌های نصب‌شده مانند تلگرام و اینستاگرام فرمان‌های شما را اجرا کند.</string>
+    <string name="notif_listener_label">خواندن و پاسخ به اعلان‌ها (Swarm Agent)</string>
+    <string name="copyright_notice">ساخته شده توسط Mostafa Abbasi\n© 2026 Mostafa Abbasi • تماس: +989125123036\nایمیل: surveyigngg@gmail.com</string>
+</resources>

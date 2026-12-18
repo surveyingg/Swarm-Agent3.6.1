@@ -1,0 +1,1700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:fitsSystemWindows="true"
+    android:layoutDirection="rtl">
+
+    <!-- SCREEN A: FIRST-TIME WELCOME & ACTIVATION -->
+    <ScrollView
+        android:id="@+id/layoutOnboarding"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/app_name"
+                        android:textColor="@color/text_main"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/subtitle"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOnbThemeToggle"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="36dp"
+                    android:text="☀️/🌙"
+                    android:textColor="@color/primary_light"
+                    app:cornerRadius="10dp"
+                    app:strokeColor="@color/card_stroke" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                app:cardBackgroundColor="@color/card_dark"
+                app:cardCornerRadius="16dp"
+                app:strokeColor="@color/primary_cyan"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="🔑 خوش آمدید — فعال‌سازی اولیه ایجنت"
+                        android:textColor="@color/primary_light"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="12dp"
+                        android:lineSpacingExtra="4dp"
+                        android:text="@string/welcome_support_notice"
+                        android:textColor="@color/text_main"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCallSupport"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="📞 تماس با پشتیبانی (+989125123036)"
+                        android:textColor="@color/on_accent"
+                        app:backgroundTint="@color/accent_green"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                app:cardBackgroundColor="@color/card_dark"
+                app:cardCornerRadius="16dp"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="ورود کلیدهای فعال‌سازی"
+                            android:textColor="@color/text_main"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnOnbImportConfig"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="34dp"
+                            android:text="ورود config.json"
+                            android:textColor="@color/primary_light"
+                            android:textSize="11sp"
+                            app:cornerRadius="8dp"
+                            app:strokeColor="@color/primary_cyan" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="آدرس هاب (hub_url)"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                    <EditText
+                        android:id="@+id/edtOnbHubUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/log_bg"
+                        android:inputType="textUri"
+                        android:layoutDirection="ltr"
+                        android:padding="10dp"
+                        android:text="https://aia.zpir.ir/hub/api.php"
+                        android:textColor="@color/text_main"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="شناسه یکتای این گوشی (agent_uid)"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                    <EditText
+                        android:id="@+id/edtOnbAgentUid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/log_bg"
+                        android:hint="مثلاً: android-phone-3"
+                        android:inputType="textNoSuggestions"
+                        android:layoutDirection="ltr"
+                        android:padding="10dp"
+                        android:textColor="@color/text_main"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="کلید خصوصی ۶۴ کاراکتری دستگاه (secret_key)"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                    <EditText
+                        android:id="@+id/edtOnbSecretKey"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/log_bg"
+                        android:hint="کلید دریافتی از پشتیبانی..."
+                        android:inputType="textPassword"
+                        android:layoutDirection="ltr"
+                        android:padding="10dp"
+                        android:textColor="@color/text_main"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ارائه‌دهنده هوش مصنوعی اولیه (مدل‌های بیشتر در تنظیمات)"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                    <Spinner
+                        android:id="@+id/spnOnbProvider"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/log_bg" />
+
+                    <EditText
+                        android:id="@+id/edtOnbApiKey"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:background="@color/log_bg"
+                        android:hint="کلید API مدل زبانی (اختیاری برای مدل محلی)..."
+                        android:inputType="textPassword"
+                        android:layoutDirection="ltr"
+                        android:padding="10dp"
+                        android:textColor="@color/text_main"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOnbSaveStart"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="✅ ذخیره تنظیمات و ورود به ایجنت"
+                        android:textColor="@color/on_accent"
+                        app:backgroundTint="@color/primary_cyan"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="10dp"
+                android:text="@string/copyright_notice"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- SCREEN B: MAIN 4-TAB WORKSPACE (Opens directly on Projects!) -->
+    <LinearLayout
+        android:id="@+id/layoutMainApp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/card_dark"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="14dp"
+            android:paddingTop="10dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_main"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtHeaderStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚪ سرویس متوقف | پروژه: عمومی"
+                    android:textColor="@color/primary_light"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQuickThemeToggle"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:minWidth="48dp"
+                android:text="☀️/🌙"
+                android:textColor="@color/primary_light"
+                android:textSize="12sp"
+                app:cornerRadius="10dp"
+                app:strokeColor="@color/card_stroke" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- TAB 1: PROJECTS (DEFAULT) -->
+            <ScrollView
+                android:id="@+id/tabProjects"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/txtActiveProjectBanner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:background="@color/card_dark"
+                        android:padding="12dp"
+                        android:text="پروژه فعال: عمومی (بدون پروژه)"
+                        android:textColor="@color/primary_light"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:text="➕ ساخت پروژه جدید (در Download/agent/نام_پروژه)"
+                                android:textColor="@color/text_main"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <EditText
+                                android:id="@+id/edtProjectName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/log_bg"
+                                android:hint="نام پروژه (مثلاً: پروژه_نقشه‌برداری_یزد)"
+                                android:padding="10dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="13sp" />
+
+                            <EditText
+                                android:id="@+id/edtProjectDesc"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="10dp"
+                                android:background="@color/log_bg"
+                                android:hint="توضیح و یادآوری اولیه برای PROJECT_MEMORY.md"
+                                android:minLines="2"
+                                android:padding="10dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="13sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnCreateProject"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="ساخت پروژه + پوشه‌های input و output"
+                                android:textColor="@color/on_accent"
+                                app:backgroundTint="@color/accent_green"
+                                app:cornerRadius="10dp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnScanDownloads"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    android:text="اسکن Download/agent"
+                                    android:textColor="@color/primary_light"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnClearActiveProject"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:text="خروج به حالت عمومی"
+                                    android:textColor="@color/accent_amber"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/accent_amber" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:text="⚡ اجرای دستور مستقیم فقط در پروژه فعال"
+                                android:textColor="@color/text_main"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <EditText
+                                android:id="@+id/edtProjectCommand"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/log_bg"
+                                android:hint="دستور شما (ورودی از input و نتیجه در output ذخیره می‌شود)"
+                                android:minLines="2"
+                                android:padding="10dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="13sp" />
+
+                            <LinearLayout
+                                android:id="@+id/barProjectAttachment"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:background="@color/log_bg"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingLeft="10dp"
+                                android:paddingTop="6dp"
+                                android:paddingRight="10dp"
+                                android:paddingBottom="6dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:id="@+id/txtProjectAttachment"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="📎 ضمیمه: —"
+                                    android:textColor="@color/primary_light"
+                                    android:textSize="11sp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnClearProjectAttachment"
+                                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="30dp"
+                                    android:minWidth="36dp"
+                                    android:text="✕"
+                                    android:textColor="@color/accent_red"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnRunProjectCmd"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    android:text="▶ اجرا در بستر همین پروژه"
+                                    android:textColor="@color/on_accent"
+                                    android:textSize="12sp"
+                                    app:backgroundTint="@color/primary_cyan"
+                                    app:cornerRadius="10dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnAttachProject"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="📎 ضمیمه"
+                                    android:textColor="@color/primary_light"
+                                    android:textSize="12sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/primary_cyan" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txtProjectOutput"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@color/log_bg"
+                                android:padding="10dp"
+                                android:text="نتیجه دستور پروژه اینجا نمایش داده می‌شود."
+                                android:textColor="@color/log_text"
+                                android:textIsSelectable="true"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="📂 فهرست پروژه‌های ذخیره‌شده"
+                        android:textColor="@color/text_main"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/projectsListContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- TAB 2: LIVE CHAT & TWO-WAY VOICE -->
+            <LinearLayout
+                android:id="@+id/tabChat"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="6dp">
+
+                    <TextView
+                        android:id="@+id/txtChatProjectBadge"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="🎙️ مکالمه زنده • پروژه: عمومی"
+                        android:textColor="@color/primary_light"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTestVoice"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:minWidth="48dp"
+                        android:text="🔊 تست"
+                        android:textColor="@color/primary_light"
+                        android:textSize="11sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStopVoice"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:minWidth="48dp"
+                        android:text="⏹ سکوت"
+                        android:textColor="@color/accent_red"
+                        android:textSize="11sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnClearChat"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:text="پاک‌سازی"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchVoiceReply"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:checked="true"
+                        android:text="🔊 پخش پاسخ صوتی"
+                        android:textColor="@color/text_main"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchContinuousVoice"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="🔄 مکالمه پیوسته"
+                        android:textColor="@color/text_main"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ScrollView
+                    android:id="@+id/scrollChat"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@color/log_bg"
+                    android:padding="10dp">
+
+                    <LinearLayout
+                        android:id="@+id/chatMessagesContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </ScrollView>
+
+                <TextView
+                    android:id="@+id/txtVoiceStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="4dp"
+                    android:text="آماده گفتگو (متنی یا صوتی)"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="6dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVoiceSpeech"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="🎙️ گفتار به متن"
+                        android:textColor="@color/on_accent"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/primary_cyan"
+                        app:cornerRadius="10dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVoiceRecordAudio"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="🔴 ضبط صوت مستقیم (دقیق)"
+                        android:textColor="@color/on_accent"
+                        android:textSize="11sp"
+                        app:backgroundTint="@color/accent_green"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/barChatAttachment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:background="@color/card_dark"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="6dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/txtChatAttachment"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="📎 ضمیمه: —"
+                        android:textColor="@color/primary_light"
+                        android:textSize="11sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnClearChatAttachment"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:minWidth="36dp"
+                        android:text="✕"
+                        android:textColor="@color/accent_red"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAttachChat"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:minWidth="48dp"
+                        android:text="📎"
+                        android:textColor="@color/primary_light"
+                        android:textSize="15sp"
+                        app:cornerRadius="10dp"
+                        app:strokeColor="@color/primary_cyan" />
+
+                    <EditText
+                        android:id="@+id/edtChatInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@color/card_dark"
+                        android:hint="پیام یا دستور خود را بنویسید..."
+                        android:maxLines="3"
+                        android:padding="11dp"
+                        android:textColor="@color/text_main"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSendChat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ارسال"
+                        android:textColor="@color/on_accent"
+                        app:backgroundTint="@color/primary_cyan"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TAB 3: STATUS, EVOLUTION & LOGS -->
+            <ScrollView
+                android:id="@+id/tabStatus"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/txtStatusBadge"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="⚪ وضعیت: متوقف"
+                                    android:textColor="@color/text_main"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/txtSkillsCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="مهارت‌ها: —"
+                                    android:textColor="@color/primary_light"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txtStatusDetail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:layout_marginBottom="12dp"
+                                android:text="سرویس ۲۴ ساعته آماده اجراست."
+                                android:textColor="@color/text_muted"
+                                android:textSize="12sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnStartAgent"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    android:text="▶ شروع ایجنت ۲۴ ساعته"
+                                    android:textColor="@color/on_accent"
+                                    app:backgroundTint="@color/accent_green"
+                                    app:cornerRadius="10dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnStopAgent"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:text="⏹ توقف"
+                                    android:textColor="@color/on_accent"
+                                    app:backgroundTint="@color/accent_red"
+                                    app:cornerRadius="10dp" />
+                            </LinearLayout>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnTestHub"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="🔗 تست اتصال HMAC به هاب مرکزی"
+                                android:textColor="@color/primary_light"
+                                app:cornerRadius="10dp"
+                                app:strokeColor="@color/card_stroke" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="6dp">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="🧬 خودارتقایی و پلاگین‌های فعال (skills/)"
+                                    android:textColor="@color/text_main"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnReloadSkills"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="34dp"
+                                    android:text="بازخوانی"
+                                    android:textColor="@color/primary_light"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="8dp"
+                                    app:strokeColor="@color/card_stroke" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txtSkillsList"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="پلاگین‌های خودتوسعه (/selfdev) به‌صورت خودکار و بدون ری‌استارت نصب می‌شوند."
+                                android:textColor="@color/text_muted"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="8dp">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="📜 لاگ زنده ایجنت"
+                                    android:textColor="@color/text_main"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnClearLogs"
+                                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="32dp"
+                                    android:text="پاک کردن"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txtLogs"
+                                android:layout_width="match_parent"
+                                android:layout_height="260dp"
+                                android:background="@color/log_bg"
+                                android:fontFamily="monospace"
+                                android:layoutDirection="ltr"
+                                android:padding="10dp"
+                                android:scrollbars="vertical"
+                                android:text="Ready."
+                                android:textColor="@color/log_text"
+                                android:textIsSelectable="true"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- TAB 4: SETTINGS, MULTI-LLM, CONNECTORS & PERMS -->
+            <ScrollView
+                android:id="@+id/tabSettings"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:text="🎨 ظاهر نرم‌افزار (حالت روز / شب)"
+                                android:textColor="@color/text_main"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnThemeLight"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    android:text="☀️ حالت روز"
+                                    android:textColor="@color/primary_light"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnThemeDark"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:text="🌙 حالت شب"
+                                    android:textColor="@color/primary_light"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="8dp">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="🔐 حساب و اتصال ایجنت"
+                                    android:textColor="@color/text_main"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnImportConfig"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="34dp"
+                                    android:text="ورود config.json"
+                                    android:textColor="@color/primary_light"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="8dp"
+                                    app:strokeColor="@color/primary_cyan" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="آدرس هاب (hub_url)"
+                                android:textColor="@color/text_muted"
+                                android:textSize="12sp" />
+                            <EditText
+                                android:id="@+id/edtHubUrl"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/log_bg"
+                                android:inputType="textUri"
+                                android:layoutDirection="ltr"
+                                android:padding="10dp"
+                                android:text="https://aia.zpir.ir/hub/api.php"
+                                android:textColor="@color/text_main"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="شناسه یکتای دستگاه (agent_uid)"
+                                android:textColor="@color/text_muted"
+                                android:textSize="12sp" />
+                            <EditText
+                                android:id="@+id/edtAgentUid"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/log_bg"
+                                android:inputType="textNoSuggestions"
+                                android:layoutDirection="ltr"
+                                android:padding="10dp"
+                                android:textColor="@color/text_main"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/txtSecretStatus"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="کلید خصوصی: —"
+                                android:textColor="@color/primary_light"
+                                android:textSize="12sp" />
+                            <EditText
+                                android:id="@+id/edtSecretKey"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/log_bg"
+                                android:hint="برای تغییر کلید ۶۴ کاراکتری اینجا وارد کنید (خالی = حفظ فعلی)"
+                                android:inputType="textPassword"
+                                android:layoutDirection="ltr"
+                                android:padding="10dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.switchmaterial.SwitchMaterial
+                                android:id="@+id/switchAutoBoot"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:text="اجرای خودکار ایجنت پس از روشن شدن گوشی"
+                                android:textColor="@color/text_main"
+                                android:textSize="13sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveAccount"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="💾 ذخیره تنظیمات حساب"
+                                android:textColor="@color/on_accent"
+                                app:backgroundTint="@color/primary_cyan"
+                                app:cornerRadius="10dp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:text="🧠 مدل‌های زبانی (Gemini، OpenAI، Claude، DeepSeek، OpenRouter، Groq، Ollama...)"
+                                android:textColor="@color/text_main"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <Spinner
+                                android:id="@+id/spnLlmPreset"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/log_bg" />
+
+                            <EditText
+                                android:id="@+id/edtLlmModel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/log_bg"
+                                android:hint="نام مدل (مثلاً: gpt-4o-mini یا claude-3-5-haiku-latest)"
+                                android:inputType="textNoSuggestions"
+                                android:layoutDirection="ltr"
+                                android:padding="10dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+
+                            <EditText
+                                android:id="@+id/edtLlmBaseUrl"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/log_bg"
+                                android:hint="آدرس Base URL (برای Gemini خالی بماند)"
+                                android:inputType="textUri"
+                                android:layoutDirection="ltr"
+                                android:padding="10dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+
+                            <EditText
+                                android:id="@+id/edtLlmApiKey"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/log_bg"
+                                android:hint="کلید API این ارائه‌دهنده (جداگانه و بدون بازنویسی بقیه)..."
+                                android:inputType="textPassword"
+                                android:layoutDirection="ltr"
+                                android:padding="10dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveLlmProvider"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="10dp"
+                                android:text="➕ افزودن / به‌روزرسانی مدل زبانی"
+                                android:textColor="@color/on_accent"
+                                app:backgroundTint="@color/accent_green"
+                                app:cornerRadius="10dp" />
+
+                            <LinearLayout
+                                android:id="@+id/providersListContainer"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="4dp"
+                                android:text="🔌 کانکتورهای پرکاربرد (Telegram • Instagram • YouTube)"
+                                android:textColor="@color/text_main"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txtConnectorsStatus"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="10dp"
+                                android:text="Telegram: ⚪ | Instagram: ⚪ | YouTube: ⚪"
+                                android:textColor="@color/primary_light"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Telegram Bot API"
+                                android:textColor="@color/text_main"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                            <EditText
+                                android:id="@+id/edtTgToken"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:background="@color/log_bg"
+                                android:hint="Bot Token از BotFather (خالی = حفظ فعلی)"
+                                android:inputType="textPassword"
+                                android:layoutDirection="ltr"
+                                android:padding="9dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+                            <EditText
+                                android:id="@+id/edtTgChatId"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:background="@color/log_bg"
+                                android:hint="شناسه چت پیش‌فرض (Chat ID)"
+                                android:inputType="textNoSuggestions"
+                                android:layoutDirection="ltr"
+                                android:padding="9dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveTelegram"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="10dp"
+                                android:text="ذخیره کانکتور تلگرام"
+                                android:textColor="@color/primary_light"
+                                app:cornerRadius="8dp"
+                                app:strokeColor="@color/card_stroke" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Instagram Graph API (اکانت بیزینس/کریتور)"
+                                android:textColor="@color/text_main"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                            <EditText
+                                android:id="@+id/edtIgToken"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:background="@color/log_bg"
+                                android:hint="Meta Graph Access Token (خالی = حفظ فعلی)"
+                                android:inputType="textPassword"
+                                android:layoutDirection="ltr"
+                                android:padding="9dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+                            <EditText
+                                android:id="@+id/edtIgUserId"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:background="@color/log_bg"
+                                android:hint="شناسه اکانت بیزینسی (IG User ID)"
+                                android:inputType="textNoSuggestions"
+                                android:layoutDirection="ltr"
+                                android:padding="9dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveInstagram"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="10dp"
+                                android:text="ذخیره کانکتور اینستاگرام"
+                                android:textColor="@color/primary_light"
+                                app:cornerRadius="8dp"
+                                app:strokeColor="@color/card_stroke" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="YouTube Data API v3"
+                                android:textColor="@color/text_main"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                            <EditText
+                                android:id="@+id/edtYtKey"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:background="@color/log_bg"
+                                android:hint="YouTube Data API Key (خالی = حفظ فعلی)"
+                                android:inputType="textPassword"
+                                android:layoutDirection="ltr"
+                                android:padding="9dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+                            <EditText
+                                android:id="@+id/edtYtChannelId"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:background="@color/log_bg"
+                                android:hint="شناسه کانال پیش‌فرض یوتیوب (اختیاری)"
+                                android:inputType="textNoSuggestions"
+                                android:layoutDirection="ltr"
+                                android:padding="9dp"
+                                android:textColor="@color/text_main"
+                                android:textColorHint="@color/text_muted"
+                                android:textSize="12sp" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveYoutube"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="ذخیره کانکتور یوتیوب"
+                                android:textColor="@color/primary_light"
+                                app:cornerRadius="8dp"
+                                app:strokeColor="@color/card_stroke" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/card_dark"
+                        app:cardCornerRadius="14dp"
+                        app:strokeColor="@color/card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="🔓 دسترسی‌های کامل دستگاه و صدا"
+                                android:textColor="@color/text_main"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txtPermStatus"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:layout_marginBottom="10dp"
+                                android:text="دسترسی‌پذیری: — | اعلان: —"
+                                android:textColor="@color/primary_light"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnGrantRuntimePerms"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:text="اعطای تمام مجوزها (دوربین، میکروفون، SMS، مکان، مخاطبین...)"
+                                android:textColor="@color/on_accent"
+                                android:textSize="12sp"
+                                app:backgroundTint="@color/accent_amber"
+                                app:cornerRadius="10dp" />
+
+                            <com.google.android.material.switchmaterial.SwitchMaterial
+                                android:id="@+id/switchForwardSms"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:text="ارسال خودکار SMSهای دریافتی به هاب مرکزی"
+                                android:textColor="@color/text_main"
+                                android:textSize="12sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenAccessibility"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    android:text="دسترسی‌پذیری (Tap/صفحه)"
+                                    android:textColor="@color/primary_light"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenNotifListener"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:text="شنود اعلان (تلگرام/اینستا)"
+                                    android:textColor="@color/primary_light"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenAllFiles"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="4dp"
+                                    android:layout_weight="1"
+                                    android:text="همه فایل‌ها"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenOverlay"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="2dp"
+                                    android:layout_marginEnd="2dp"
+                                    android:layout_weight="1"
+                                    android:text="روی سایر اپ‌ها"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenInstallUnknown"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:layout_weight="1"
+                                    android:text="نصب APK"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenAppDetails"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    android:text="🔓 رفع محدودیت Allow"
+                                    android:textColor="@color/accent_amber"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/accent_amber" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnBatterySettings"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:text="🔋 معافیت باتری"
+                                    android:textColor="@color/primary_light"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenDateSettings"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="4dp"
+                                    android:layout_weight="1"
+                                    android:text="🕐 ساعت/تاریخ"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenTtsSettings"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="2dp"
+                                    android:layout_marginEnd="2dp"
+                                    android:layout_weight="1"
+                                    android:text="🔊 صدای فارسی"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenWriteSettings"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:layout_weight="1"
+                                    android:text="تنظیمات سیستم"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp"
+                                    app:cornerRadius="10dp"
+                                    app:strokeColor="@color/card_stroke" />
+                            </LinearLayout>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnOpenUsageStats"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="آمار مصرف برنامه‌ها (Usage Stats)"
+                                android:textColor="@color/text_muted"
+                                android:textSize="11sp"
+                                app:cornerRadius="10dp"
+                                app:strokeColor="@color/card_stroke" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="12dp"
+                        android:text="@string/copyright_notice"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/nav_bg"
+            app:itemIconTint="@color/primary_cyan"
+            app:itemTextColor="@color/text_main"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/bottom_nav_menu" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,115 @@
+{
+  "hub_url": "https://aia.zpir.ir/hub/api.php",
+  "site_api_url": "https://aia.zpir.ir/hub/site_api.php",
+  "agent_uid": "android-phone-1",
+  "secret_key": "PASTE_64_CHAR_SECRET_KEY_HERE",
+  "roles": [
+    "executor",
+    "reviewer"
+  ],
+  "hub_proxy": "",
+  "llm_proxy": "",
+  "poll_idle_sec": 25,
+  "poll_busy_sec": 6,
+  "low_battery_threshold": 20,
+  "low_battery_poll_sec": 60,
+  "max_tool_steps": 12,
+  "command_timeout_sec": 90,
+  "allow_sensitive_tools": false,
+  "workspace_dir": "workspace",
+  "backup_dir": "backups",
+  "llm_providers": [
+    {
+      "name": "gemini-3.5-flash-lite",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-3.5-flash-lite",
+      "timeout_sec": 45
+    },
+    {
+      "name": "gemini-3.1-flash-lite",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-3.1-flash-lite",
+      "timeout_sec": 45
+    },
+    {
+      "name": "gemma-4-26b-a4b-it",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemma-4-26b-a4b-it",
+      "timeout_sec": 60
+    },
+    {
+      "name": "gemini-4-neon",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-4-neon",
+      "timeout_sec": 60
+    },
+    {
+      "name": "gemini-3.7-flash",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-3.7-flash",
+      "timeout_sec": 60
+    },
+    {
+      "name": "gemini-3.6-flash",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-3.6-flash",
+      "timeout_sec": 60
+    },
+    {
+      "name": "gemini-3.8-flash",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-3.8-flash",
+      "timeout_sec": 60
+    },
+    {
+      "name": "gemma-4-31b-it",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemma-4-31b-it",
+      "timeout_sec": 75
+    },
+    {
+      "name": "gemini-3.1-pro-customtools",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-3.1-pro-preview-customtools",
+      "timeout_sec": 90
+    },
+    {
+      "name": "gemini-3.1-pro",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-3.1-pro-preview",
+      "timeout_sec": 90
+    },
+    {
+      "name": "gemini-pro-latest",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-pro-latest",
+      "timeout_sec": 90
+    }
+  ],
+  "github": {
+    "token": "",
+    "proxy": ""
+  }
+}
